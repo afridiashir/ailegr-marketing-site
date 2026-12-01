@@ -8,14 +8,21 @@ export const APP_URL = "https://app.ailegr.com";
 export const SIGN_UP_URL = `${APP_URL}/sign-up`;
 export const SIGN_IN_URL = `${APP_URL}/sign-in`;
 
+/** Main menu. Hrefs start with "/" so they also work from other pages (e.g. Help & demos). */
 export const navLinks = [
-  { href: "#assistant", label: "AI assistant" },
-  { href: "#features", label: "Features" },
-  { href: "#security", label: "Security" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#assistant", label: "AI assistant" },
+  { href: "/#features", label: "Features" },
+  { href: "/#pricing", label: "Pricing" },
+  { href: "/#contact", label: "Contact" },
 ];
+
+/** Items under the "Resources" menu. */
+export const resourceLinks = [
+  { href: "/resources/help-demos", label: "Help & demos", description: "Step-by-step video tutorials", icon: "video" },
+  { href: "/#faq", label: "FAQ", description: "Answers to common questions", icon: "help" },
+  { href: "/#security", label: "Security", description: "How we keep your books safe", icon: "shield" },
+  { href: "https://www.youtube.com/@AiLegr", label: "YouTube channel", description: "Watch all Ailegr videos", icon: "youtube", external: true },
+] as const;
 
 /** Pricing. Source of truth: Ailegr-Pricing.md (Nov 2026). Every AI feature is in every plan. */
 export type Plan = {

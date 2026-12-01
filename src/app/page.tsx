@@ -24,13 +24,13 @@ import { Contact } from "@/components/contact";
 import { Control } from "@/components/control";
 import { FAQ } from "@/components/faq";
 import { HeroDashboard } from "@/components/hero-dashboard";
-import { Logo } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { Pricing } from "@/components/pricing";
 import { Reports } from "@/components/reports";
 import { Reveal } from "@/components/reveal";
+import { SiteFooter } from "@/components/site-footer";
 import { SectionHeading } from "@/components/ui";
-import { faqs, navLinks, plans, SIGN_IN_URL, SIGN_UP_URL, SITE_URL } from "@/content/site";
+import { faqs, plans, SIGN_IN_URL, SIGN_UP_URL, SITE_URL } from "@/content/site";
 
 const coreFeatures = [
   { icon: FileText, title: "Invoicing", body: "Branded invoices with your logo and colours. Customers pay online by card or ACH with Pay Now, and overdue reminders go out automatically — up to six steps." },
@@ -82,11 +82,6 @@ const jsonLd = [
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })),
   },
 ];
-
-async function CopyrightYear() {
-  "use cache";
-  return new Date().getFullYear();
-}
 
 export default function Home() {
   return (
@@ -261,20 +256,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="px-3 pb-3 sm:px-4 sm:pb-4">
-        <div className="mx-auto flex max-w-[1400px] flex-col gap-6 rounded-[28px] bg-white px-6 py-8 text-sm text-muted md:flex-row md:items-center md:justify-between md:px-10">
-          <Logo />
-          <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer">
-            {navLinks.map((l) => (
-              <a key={l.href} href={l.href} className="hover:text-foreground">
-                {l.label}
-              </a>
-            ))}
-            <a href={SIGN_IN_URL} className="hover:text-foreground">Sign in</a>
-          </nav>
-          <p>© <CopyrightYear /> Ailegr</p>
-        </div>
-      </footer>
+      <SiteFooter />
     </>
   );
 }
