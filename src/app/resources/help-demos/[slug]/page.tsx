@@ -1,10 +1,12 @@
-import { ArrowLeft, ArrowRight, Clock, ExternalLink, ListOrdered } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { HelpArticleBody, HelpArticleToc } from "@/components/help/help-article";
 import { HelpCta } from "@/components/help/help-cta";
 import { YouTubePlayer } from "@/components/help/youtube-player";
 import { formatDuration, HELP_BASE, helpVideos, isoDuration, thumbnailUrl } from "@/content/help";
+import { helpArticles } from "@/content/help-articles";
 import { SITE_URL } from "@/content/site";
 
 const ordered = [...helpVideos].sort((a, b) => a.episode - b.episode);
@@ -44,6 +46,7 @@ export default async function HelpVideoPage({ params }: PageProps<"/resources/he
   const prev = ordered[i - 1];
   const next = ordered[i + 1];
   const watchUrl = `https://www.youtube.com/watch?v=${v.youtubeId}`;
+  const article = helpArticles[v.slug];
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -92,32 +95,19 @@ export default async function HelpVideoPage({ params }: PageProps<"/resources/he
 
       <YouTubePlayer id={v.youtubeId} title={v.title} />
 
-      <div className="grid gap-6 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+      {article ? (
+        <div className="grid gap-8 xl:grid-cols-[minmax(0,1fr)_240px]">
+          <HelpArticleBody article={article} next={next ? { href: `${HELP_BASE}/${next.slug}`, title: `Next: ${next.navTitle}` } : undefined} />
+          <div className="order-first xl:order-none">
+            <HelpArticleToc article={article} />
+          </div>
+        </div>
+      ) : (
         <section>
           <h2 className="text-lg font-semibold">About this video</h2>
           <p className="mt-2 text-[15px] leading-relaxed text-muted">{v.summary}</p>
-          <p className="mt-4 text-[15px] leading-relaxed text-muted">
-            Ailegr is AI-driven accounting software built on real double-entry foundations. Ask questions, give instructions,
-            and review everything before it posts, so you stay in control.
-          </p>
         </section>
-
-        <section className="rounded-2xl border border-border bg-white p-5">
-          <h2 className="flex items-center gap-2 font-semibold">
-            <ListOrdered className="size-4 text-brand" aria-hidden /> In this video
-          </h2>
-          <ol className="mt-3 space-y-2">
-            {v.steps.map((step, n) => (
-              <li key={step} className="flex items-center gap-3 text-sm">
-                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-brand-soft text-xs font-semibold text-brand tabular-nums">
-                  {n + 1}
-                </span>
-                {step}
-              </li>
-            ))}
-          </ol>
-        </section>
-      </div>
+      )}
 
       <nav aria-label="More lessons" className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {prev ? (
