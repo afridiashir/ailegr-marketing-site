@@ -4,10 +4,14 @@
  * Each article's steps follow the chapters of its video, in the same order.
  */
 
+import { moreHelpArticles } from "./help-articles-more";
+
 export type ArticleField = { label: string; detail: string; required?: boolean };
 
 export type ArticleStep = {
   title: string;
+  /** Where this step starts in the video, in seconds (videos with YouTube chapters). */
+  start?: number;
   /** Paragraphs. */
   body: string[];
   fields?: ArticleField[];
@@ -22,7 +26,7 @@ export type HelpArticle = {
   faqs: { q: string; a: string }[];
 };
 
-export const helpArticles: Record<string, HelpArticle> = {
+const coreHelpArticles: Record<string, HelpArticle> = {
   "create-your-account": {
     intro:
       "Your Ailegr account is your personal login. You create it once, then use it to set up your company, invite your team and keep your books. It takes about two minutes and you only need a name, a work email and a password.",
@@ -142,7 +146,7 @@ export const helpArticles: Record<string, HelpArticle> = {
         tip: "Changing the fiscal year start later moves the periods every report and the year-end close use. Years you've already closed stay closed.",
       },
     ],
-    afterwards: "Your company is ready. Next, add your first customer so you can start invoicing.",
+    afterwards: "Your company is ready. Next, take a quick tour of your dashboard so you know where everything is.",
     faqs: [
       {
         q: "Can I keep books for more than one company?",
@@ -325,3 +329,5 @@ export const helpArticles: Record<string, HelpArticle> = {
     ],
   },
 };
+
+export const helpArticles: Record<string, HelpArticle> = { ...coreHelpArticles, ...moreHelpArticles };

@@ -2,29 +2,48 @@
 
 import { Play } from "lucide-react";
 import Image from "next/image";
-import { useState } from "react";
-import { thumbnailUrl } from "@/content/help";
+import { useEffect, useRef, useState } from "react";
+import { formatDuration, thumbnailUrl } from "@/content/help";
+
+const SEEK_EVENT = "help:seek";
 
 /**
  * Lightweight YouTube embed: shows the thumbnail and only loads the YouTube player
  * when clicked (faster pages, no YouTube cookies until the visitor presses play).
+ * <SeekButton> elsewhere on the page starts it at a given second.
  */
 export function YouTubePlayer({ id, title }: { id: string; title: string }) {
-  const [playing, setPlaying] = useState(false);
+  // null = not started; a number = playing from that second (bumped key restarts the iframe).
+  const [start, setStart] = useState<{ at: number; n: number } | null>(null);
+  const box = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const onSeek = (e: Event) => {
+      const at = (e as CustomEvent<number>).detail;
+      setStart((s) => ({ at, n: (s?.n ?? 0) + 1 }));
+      box.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+    };
+    window.addEventListener(SEEK_EVENT, onSeek);
+    return () => window.removeEventListener(SEEK_EVENT, onSeek);
+  }, []);
 
   return (
-    <div className="relative aspect-video overflow-hidden rounded-2xl border border-border bg-black shadow-[0_30px_70px_-35px_rgba(4,60,40,0.55)]">
-      {playing ? (
+    <div
+      ref={box}
+      className="relative aspect-video scroll-mt-28 overflow-hidden rounded-2xl border border-border bg-black shadow-[0_30px_70px_-35px_rgba(4,60,40,0.55)]"
+    >
+      {start ? (
         <iframe
+          key={start.n}
           className="absolute inset-0 size-full"
-          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1`}
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&modestbranding=1&start=${start.at}`}
           title={title}
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           referrerPolicy="strict-origin-when-cross-origin"
           allowFullScreen
         />
       ) : (
-        <button type="button" onClick={() => setPlaying(true)} className="group absolute inset-0 size-full" aria-label={`Play video: ${title}`}>
+        <button type="button" onClick={() => setStart({ at: 0, n: 1 })} className="group absolute inset-0 size-full" aria-label={`Play video: ${title}`}>
           <Image
             src={thumbnailUrl(id)}
             alt=""
@@ -40,5 +59,19 @@ export function YouTubePlayer({ id, title }: { id: string; title: string }) {
         </button>
       )}
     </div>
+  );
+}
+
+/** Plays the page's video from `at` seconds. */
+export function SeekButton({ at, label }: { at: number; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={() => window.dispatchEvent(new CustomEvent(SEEK_EVENT, { detail: at }))}
+      aria-label={`Watch ${label} in the video, from ${formatDuration(at)}`}
+      className="inline-flex items-center gap-1 rounded-full border border-border bg-white px-2 py-0.5 text-xs font-medium text-muted tabular-nums transition-colors hover:border-brand hover:text-brand"
+    >
+      <Play className="size-3 fill-current" aria-hidden /> {formatDuration(at)}
+    </button>
   );
 }

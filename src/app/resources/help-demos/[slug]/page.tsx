@@ -5,11 +5,11 @@ import { notFound } from "next/navigation";
 import { HelpArticleBody, HelpArticleToc } from "@/components/help/help-article";
 import { HelpCta } from "@/components/help/help-cta";
 import { YouTubePlayer } from "@/components/help/youtube-player";
-import { formatDuration, HELP_BASE, helpVideos, isoDuration, thumbnailUrl } from "@/content/help";
+import { formatDuration, HELP_BASE, isoDuration, orderedHelpVideos, thumbnailUrl } from "@/content/help";
 import { helpArticles } from "@/content/help-articles";
 import { SITE_URL } from "@/content/site";
 
-const ordered = [...helpVideos].sort((a, b) => a.episode - b.episode);
+const ordered = orderedHelpVideos();
 const find = (slug: string) => ordered.find((v) => v.slug === slug);
 
 export function generateStaticParams() {
@@ -22,7 +22,8 @@ export async function generateMetadata({ params }: PageProps<"/resources/help-de
   if (!v) return {};
   const url = `${HELP_BASE}/${v.slug}`;
   return {
-    title: v.title.replace(/ in Ailegr$/, ""),
+    // The layout adds " | Ailegr", so drop the brand from the page's own title.
+    title: v.title.replace(/ in Ailegr/, "").replace(/the Ailegr /, "the "),
     description: v.summary,
     alternates: { canonical: url },
     openGraph: {
@@ -77,7 +78,7 @@ export default async function HelpVideoPage({ params }: PageProps<"/resources/he
         <h1 className="mt-3 text-3xl font-bold tracking-tight text-balance sm:text-[40px] sm:leading-[1.12]">{v.title}</h1>
         <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted">
           <span className="rounded-full bg-brand-soft px-2.5 py-1 font-medium text-brand-ink">
-            Lesson {v.episode} of {ordered.length}
+            Lesson {i + 1} of {ordered.length}
           </span>
           <span className="flex items-center gap-1 rounded-full border border-border bg-white px-2.5 py-1">
             <Clock className="size-3.5" aria-hidden /> {formatDuration(v.durationSeconds)}

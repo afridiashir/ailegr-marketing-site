@@ -13,7 +13,7 @@ export function HelpSidebar() {
   const [open, setOpen] = useState(false);
   const q = query.trim().toLowerCase();
   const groups = helpCategories()
-    .map((g) => ({ ...g, videos: g.videos.filter((v) => !q || `${v.navTitle} ${v.title} ${v.steps.join(" ")}`.toLowerCase().includes(q)) }))
+    .map((g) => ({ ...g, videos: g.videos.filter((v) => !q || `${v.navTitle} ${v.title} ${v.chapters.map((c) => c.title).join(" ")}`.toLowerCase().includes(q)) }))
     .filter((g) => g.videos.length);
   const current = helpCategories().flatMap((g) => g.videos).find((v) => pathname === `${HELP_BASE}/${v.slug}`);
 

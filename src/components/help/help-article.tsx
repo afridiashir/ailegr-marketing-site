@@ -1,6 +1,7 @@
 import { ArrowRight, ClipboardList, Lightbulb, ListOrdered, Plus } from "lucide-react";
 import Link from "next/link";
 import type { HelpArticle } from "@/content/help-articles";
+import { SeekButton } from "./youtube-player";
 
 export const stepId = (n: number) => `step-${n + 1}`;
 
@@ -38,7 +39,10 @@ export function HelpArticleBody({ article, next }: { article: HelpArticle; next?
               </span>
               {n < article.steps.length - 1 && <span className="absolute top-10 bottom-[-24px] left-[15px] w-px bg-border" aria-hidden />}
 
-              <h3 className="text-lg font-semibold">{step.title}</h3>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                <h3 className="text-lg font-semibold">{step.title}</h3>
+                {step.start !== undefined && <SeekButton at={step.start} label={step.title} />}
+              </div>
               <div className="mt-2 space-y-3 text-[15px] leading-relaxed text-muted">
                 {step.body.map((p) => (
                   <p key={p}>{p}</p>

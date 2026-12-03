@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HelpCta } from "@/components/help/help-cta";
-import { formatDuration, HELP_BASE, helpCategories, helpVideos, thumbnailUrl, YOUTUBE_CHANNEL_URL } from "@/content/help";
+import { formatDuration, HELP_BASE, helpCategories, helpVideos, lessonNumber, thumbnailUrl, YOUTUBE_CHANNEL_URL } from "@/content/help";
 
 export const metadata: Metadata = {
   title: "Help & demos: video tutorials",
@@ -22,8 +22,8 @@ export default function HelpIndex() {
         <p className="text-sm font-medium text-brand">Resources</p>
         <h1 className="mt-2 text-3xl font-bold tracking-tight sm:text-[42px] sm:leading-[1.1]">Help &amp; demos</h1>
         <p className="mt-4 max-w-2xl text-[15px] leading-relaxed text-muted sm:text-base">
-          Short, step-by-step videos to get you up and running with Ailegr. Watch them in order to go from a new account to
-          your first invoice in about {totalMinutes} minutes.
+          Short, step-by-step videos for everything in Ailegr, from creating your account and sending your first invoice to
+          bank reconciliation, inventory and fixed assets. Each comes with a written guide.
         </p>
         <div className="mt-5 flex flex-wrap gap-2 text-xs text-muted">
           <span className="rounded-full border border-border bg-white px-3 py-1">{helpVideos.length} videos</span>
@@ -69,7 +69,7 @@ export default function HelpIndex() {
                     </span>
                   </div>
                   <div className="p-5">
-                    <p className="text-xs font-medium text-brand">Lesson {String(v.episode).padStart(2, "0")}</p>
+                    <p className="text-xs font-medium text-brand">Lesson {String(lessonNumber(v.slug)).padStart(2, "0")}</p>
                     <h3 className="mt-1 font-semibold group-hover:text-brand-ink">{v.navTitle}</h3>
                     <p className="mt-1.5 line-clamp-2 text-sm leading-relaxed text-muted">{v.summary}</p>
                   </div>
