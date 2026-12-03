@@ -3,14 +3,17 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { HelpCta } from "@/components/help/help-cta";
+import { socialMeta } from "@/lib/seo";
 import { formatDuration, HELP_BASE, helpCategories, helpVideos, lessonNumber, thumbnailUrl, YOUTUBE_CHANNEL_URL } from "@/content/help";
+
+const description =
+  "Step-by-step Ailegr video tutorials with written guides: invoicing, bills and expenses, bank reconciliation, journal entries, inventory, fixed assets and the AI assistant.";
 
 export const metadata: Metadata = {
   title: "Help & demos: video tutorials",
-  description:
-    "Short video tutorials for Ailegr: create your account, set up your company, add customers and send your first invoice.",
+  description,
   alternates: { canonical: HELP_BASE },
-  openGraph: { url: HELP_BASE, title: "Help & demos: Ailegr video tutorials" },
+  ...socialMeta({ title: "Help & demos: Ailegr video tutorials", description, path: HELP_BASE }),
 };
 
 export default function HelpIndex() {

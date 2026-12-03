@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 import { SITE_URL } from "@/content/site";
+import { socialMeta } from "@/lib/seo";
 import "./globals.css";
 
 const inter = Inter({
@@ -40,21 +41,14 @@ export const metadata: Metadata = {
   ],
   category: "business",
   alternates: { canonical: "/" },
-  openGraph: {
-    type: "website",
-    url: "/",
-    siteName: "Ailegr",
-    locale: "en_US",
+  ...socialMeta({
     title: "Ailegr — Your books, done by AI. Approved by you.",
-    description:
-      "Accounting software with an AI accountant built in. Every AI feature in every plan, from $19.99/month.",
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: "Ailegr — Your books, done by AI. Approved by you.",
-    description:
-      "Accounting software with an AI accountant built in. Every AI feature in every plan, from $19.99/month.",
-  },
+    description: "Accounting software with an AI accountant built in. Every AI feature in every plan, from $19.99/month.",
+    path: "/",
+  }),
+  authors: [{ name: "Ailegr", url: SITE_URL }],
+  creator: "Ailegr",
+  publisher: "Ailegr",
   robots: {
     index: true,
     follow: true,

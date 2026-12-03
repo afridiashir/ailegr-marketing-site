@@ -8,6 +8,7 @@ import { YouTubePlayer } from "@/components/help/youtube-player";
 import { formatDuration, HELP_BASE, isoDuration, orderedHelpVideos, thumbnailUrl } from "@/content/help";
 import { helpArticles } from "@/content/help-articles";
 import { SITE_URL } from "@/content/site";
+import { socialMeta } from "@/lib/seo";
 
 const ordered = orderedHelpVideos();
 const find = (slug: string) => ordered.find((v) => v.slug === slug);
@@ -26,15 +27,13 @@ export async function generateMetadata({ params }: PageProps<"/resources/help-de
     title: v.title.replace(/ in Ailegr/, "").replace(/the Ailegr /, "the "),
     description: v.summary,
     alternates: { canonical: url },
-    openGraph: {
-      type: "video.other",
-      url,
+    ...socialMeta({
       title: v.title,
       description: v.summary,
-      images: [{ url: thumbnailUrl(v.youtubeId), width: 1280, height: 720 }],
+      path: url,
+      type: "video.other",
       videos: [{ url: `https://www.youtube.com/watch?v=${v.youtubeId}` }],
-    },
-    twitter: { card: "summary_large_image", title: v.title, description: v.summary, images: [thumbnailUrl(v.youtubeId)] },
+    }),
   };
 }
 
