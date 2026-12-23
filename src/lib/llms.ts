@@ -3,6 +3,7 @@
  * the site renders, so they stay in sync with pricing, FAQs and tutorials.
  */
 
+import { BILLS_BY_EMAIL_PATH, billsByEmailSummary } from "@/content/bills-by-email";
 import { HELP_BASE, helpCategories, formatDuration } from "@/content/help";
 import { helpArticles } from "@/content/help-articles";
 import { APP_URL, comingSoon, faqs, includedInEveryPlan, plans, price, SIGN_UP_URL, SITE_URL, YEARLY_SAVING } from "@/content/site";
@@ -14,6 +15,7 @@ const keyFacts = [
   "The AI never posts on its own: every change is a draft on an approval card that you can edit, then approve or reject. Permissions follow your role.",
   "Ask the AI assistant in plain English: profit and loss, cash forecast, who owes you money, bills due, comparisons between periods.",
   "Smart Scan reads receipts, bills and invoices (PDF or photo) and fills in the expense or bill.",
+  "Bills by email: each company gets its own address; vendors email invoices to it; senders are checked (trusted senders, SPF/DKIM/DMARC); AI reads each invoice and credit note, checks the math, duplicates and red flags, and drafts the bill for a person to post.",
   "Bank and card reconciliation, import rules and AI categorisation of bank statement imports.",
   "Invoices with Pay Now links (card and ACH), custom invoice branding, and automatic overdue reminders.",
   "Inventory with FIFO costing; fixed asset register with automatic monthly straight-line depreciation.",
@@ -56,6 +58,7 @@ export function buildLlmsTxt() {
     "## Main pages",
     `- [Home](${SITE_URL}/): product overview, AI assistant demo, features, security, pricing and FAQ`,
     `- [Pricing](${SITE_URL}/#pricing): plans, AI credits and what every plan includes`,
+    `- [Bills by email](${SITE_URL}${BILLS_BY_EMAIL_PATH}): ${billsByEmailSummary}`,
     `- [Help & demos](${SITE_URL}${HELP_BASE}): step-by-step video tutorials with written guides`,
     `- [Contact](${SITE_URL}/#contact): contact form for sales and support questions`,
     `- [Sign up](${SIGN_UP_URL}) and [sign in](${APP_URL}/sign-in) to the Ailegr app`,

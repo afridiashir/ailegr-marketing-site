@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, CircleHelp, ExternalLink, Menu, MonitorPlay, ShieldCheck, Video, X, type LucideIcon } from "lucide-react";
+import { ChevronDown, CircleHelp, ExternalLink, Mail, Menu, MonitorPlay, ShieldCheck, Video, X, type LucideIcon } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -8,6 +8,7 @@ import { navLinks, resourceLinks, SIGN_IN_URL, SIGN_UP_URL } from "@/content/sit
 import { Logo } from "./icons";
 
 const resourceIcons: Record<(typeof resourceLinks)[number]["icon"], LucideIcon> = {
+  mail: Mail,
   video: Video,
   help: CircleHelp,
   shield: ShieldCheck,
@@ -106,7 +107,7 @@ function ResourcesMenu({ active }: { active: boolean }) {
 
 function NavInner({ open, setOpen, active }: { open: boolean; setOpen: (v: boolean) => void; active: string }) {
   const pathname = usePathname();
-  const onResources = pathname.startsWith("/resources") || resourceLinks.some((r) => hashOf(r.href) && hashOf(r.href) === active);
+  const onResources = pathname.startsWith("/resources") || pathname.startsWith("/features") || resourceLinks.some((r) => hashOf(r.href) && hashOf(r.href) === active);
   const [mobileResources, setMobileResources] = useState(true);
   const linkCls = (href: string) =>
     `rounded-full px-3 py-1.5 transition-colors hover:bg-surface-2 hover:text-foreground ${

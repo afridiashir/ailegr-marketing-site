@@ -34,7 +34,7 @@ import { faqs, plans, SIGN_IN_URL, SIGN_UP_URL, SITE_URL } from "@/content/site"
 
 const coreFeatures = [
   { icon: FileText, title: "Invoicing", body: "Branded invoices with your logo and colours. Customers pay online by card or ACH with Pay Now, and overdue reminders go out automatically — up to six steps." },
-  { icon: Receipt, title: "Bills & expenses", body: "Record bills and bank or card expenses with attachments, then pay several bills in one pay run." },
+  { icon: Receipt, title: "Bills & expenses", body: "Record bills and bank or card expenses with attachments, then pay several bills in one pay run. Or let vendors email bills to your own address and the AI reads them." },
   { icon: Landmark, title: "Banking & reconciliation", body: "Connect your bank and card accounts securely. Ailegr suggests matches, turns unmatched lines into expenses in one click, and keeps going until every cent agrees." },
   { icon: Package, title: "Inventory", body: "Track products, services and stock on hand. Cost of goods sold is recorded automatically with every sale." },
   { icon: Laptop, title: "Fixed assets", body: "Keep a register of equipment and other assets, with depreciation calculated automatically every month." },

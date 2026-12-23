@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { HELP_BASE, orderedHelpVideos, thumbnailUrl } from "@/content/help";
+import { BILLS_BY_EMAIL_PATH, BILLS_BY_EMAIL_UPDATED } from "@/content/bills-by-email";
 import { SITE_URL } from "@/content/site";
 
 /** Update when the landing page content changes meaningfully. */
@@ -11,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: SITE_URL, lastModified: HOME_UPDATED, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}${BILLS_BY_EMAIL_PATH}`, lastModified: BILLS_BY_EMAIL_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}${HELP_BASE}`, lastModified: newest, changeFrequency: "weekly", priority: 0.8 },
     ...videos.map((v) => ({
       url: `${SITE_URL}${HELP_BASE}/${v.slug}`,

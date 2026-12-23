@@ -18,6 +18,7 @@ export const navLinks = [
 
 /** Items under the "Resources" menu. */
 export const resourceLinks = [
+  { href: "/features/bills-by-email", label: "Bills by email", description: "Vendors email bills, AI reads them", icon: "mail" },
   { href: "/resources/help-demos", label: "Help & demos", description: "Step-by-step video tutorials", icon: "video" },
   { href: "/#faq", label: "FAQ", description: "Answers to common questions", icon: "help" },
   { href: "/#security", label: "Security", description: "How we keep your books safe", icon: "shield" },
@@ -51,6 +52,7 @@ export const includedInEveryPlan = [
   "AI copilot that records transactions for you",
   "AI bulk journal-entry suggestions",
   "OCR scanning of bills and receipts",
+  "Bills by email: vendors email bills to your own address, AI reads them, you post",
   "Bank and card reconciliation",
   "Recurring invoices and bills",
   "Financial reports: Profit and Loss, Balance Sheet, Cash Flow, aging, Sales by Customer and more",
