@@ -5,8 +5,9 @@
  * partner's link books with the partner's code as booking metadata
  * (lib/referral.ts), so the demo shows up in the partner's portal.
  *
- * NEXT_PUBLIC_CALCOM_URL is the booking page, e.g. https://cal.com/ailegr/demo.
- * Without it the page offers the contact form instead.
+ * The booking page is Ailegr's cal.com event, https://cal.com/myailegr/demo;
+ * NEXT_PUBLIC_CALCOM_URL changes it, and set to "off" the page offers the
+ * contact form instead.
  */
 
 import { CalendarDays } from "lucide-react";
@@ -15,7 +16,8 @@ import { useSyncExternalStore } from "react";
 
 import { bookingReferral, calBookingUrl } from "@/lib/referral";
 
-const CAL_URL = process.env.NEXT_PUBLIC_CALCOM_URL?.trim() ?? "";
+const configured = process.env.NEXT_PUBLIC_CALCOM_URL?.trim();
+const CAL_URL = configured === "off" ? "" : configured || "https://cal.com/myailegr/demo";
 
 const noChanges = () => () => {};
 const bookingSrc = () => (CAL_URL ? calBookingUrl(CAL_URL, bookingReferral(window.location.search)) : null);
