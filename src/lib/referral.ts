@@ -112,3 +112,29 @@ export function withReferral(href: string, referral: Referral): string {
     return href;
   }
 }
+
+/**
+ * The partner's code and this visitor for a demo booking: from the address
+ * (/demo?ref=CODE) or the kept referral. cal.com keeps them on the booking as
+ * metadata, and the Ailegr API credits the demo to the partner.
+ */
+export function bookingReferral(search: string): { code: string; visitorId: string } | null {
+  const fromAddress = (new URLSearchParams(search).get("ref") ?? "").trim().toUpperCase();
+  if (isPartnerCode(fromAddress)) return { code: fromAddress, visitorId: visitorId() };
+  const saved = savedReferral();
+  return saved ? { code: saved.code, visitorId: saved.visitorId } : null;
+}
+
+/** Ailegr's cal.com booking page with the partner's code and visitor as booking metadata. */
+export function calBookingUrl(base: string, referral: { code: string; visitorId: string } | null): string {
+  try {
+    const url = new URL(base);
+    if (referral) {
+      url.searchParams.set("metadata[ref]", referral.code);
+      url.searchParams.set("metadata[visit]", referral.visitorId);
+    }
+    return url.toString();
+  } catch {
+    return base;
+  }
+}

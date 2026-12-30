@@ -12,6 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     { url: SITE_URL, lastModified: HOME_UPDATED, changeFrequency: "weekly", priority: 1 },
+    { url: `${SITE_URL}/demo`, lastModified: "2026-12-30", changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}${BILLS_BY_EMAIL_PATH}`, lastModified: BILLS_BY_EMAIL_UPDATED, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}${HELP_BASE}`, lastModified: newest, changeFrequency: "weekly", priority: 0.8 },
     ...videos.map((v) => ({

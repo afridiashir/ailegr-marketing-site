@@ -6,8 +6,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   async redirects() {
     return [
-      // YouTube video descriptions link to ailegr.com/demo; send those visitors to the contact form.
-      { source: "/demo", destination: "/#contact", permanent: false },
+      // ailegr.com/demo (linked from YouTube video descriptions) is the demo booking page, src/app/demo.
       { source: "/resources", destination: "/resources/help-demos", permanent: false },
     ];
   },
